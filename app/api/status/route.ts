@@ -25,7 +25,16 @@ export async function GET() {
 
       const text = await upstream.text();
       const payload = JSON.parse(text);
-      return withCors(NextResponse.json(payload));
+      const sourceUpdated = payload?.last_updated ?? null;
+      const generatedAt = new Date().toISOString();
+      return withCors(
+        NextResponse.json({
+          ...payload,
+          last_updated: generatedAt,
+          snapshot_generated_at: generatedAt,
+          snapshot_source_updated_at: sourceUpdated,
+        })
+      );
     } catch {
       continue;
     }
