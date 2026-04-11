@@ -4,6 +4,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const STATUS_SOURCES = [
+  "https://cdn.jsdelivr.net/gh/ProfessionalCanadian/summit-forge-agent-status@main/agent-status.json",
   "https://raw.githubusercontent.com/ProfessionalCanadian/summit-forge-agent-status/main/agent-status.json",
   "https://professionalcanadian.github.io/summit-forge-agent-status/agent-status.json",
 ];
