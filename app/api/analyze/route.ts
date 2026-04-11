@@ -17,6 +17,32 @@ export interface AnalyzeResponse {
   migrationPath: string[];
 }
 
+function formatProviderError(error: unknown): { status: number; message: string } {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  const lower = message.toLowerCase();
+
+  if (lower.includes("credit balance is too low") || lower.includes("billing")) {
+    return {
+      status: 503,
+      message:
+        "Analysis is temporarily unavailable because the AI provider account needs billing attention. Please try again later.",
+    };
+  }
+
+  if (lower.includes("api key") || lower.includes("authentication") || lower.includes("unauthorized")) {
+    return {
+      status: 503,
+      message:
+        "Analysis is temporarily unavailable because the AI provider is not configured correctly.",
+    };
+  }
+
+  return {
+    status: 500,
+    message: "Failed to analyze stack. Please try again.",
+  };
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body: AnalyzeRequest = await request.json();
@@ -30,8 +56,8 @@ export async function POST(request: NextRequest) {
 
     if (!process.env.ANTHROPIC_API_KEY) {
       return NextResponse.json(
-        { error: "API key not configured" },
-        { status: 500 }
+        { error: "Analysis service is not configured" },
+        { status: 503 }
       );
     }
 
@@ -100,14 +126,12 @@ Return only valid JSON.`;
     });
   } catch (error) {
     console.error("Analysis error:", error);
+    const formatted = formatProviderError(error);
     return NextResponse.json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to analyze stack. Please try again.",
+        error: formatted.message,
       },
-      { status: 500 }
+      { status: formatted.status }
     );
   }
 }
