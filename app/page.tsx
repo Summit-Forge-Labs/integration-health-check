@@ -163,7 +163,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-zinc-950 relative">
       {/* SFL Cog watermark */}
       <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-0 opacity-[0.04]">
-        <img src="/sfl-cog.png" alt="" className="w-[600px] h-[600px] object-contain select-none" />
+        <img src="/sfl-cog.png" alt="" className="w-[1200px] h-[1200px] object-contain select-none" />
       </div>
       <div className="relative z-10 flex flex-col min-h-screen">
       {/* Header */}
