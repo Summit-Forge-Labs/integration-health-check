@@ -5,9 +5,10 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Automation Stack Health Check | Summit Forge Labs",
+  title: "Integration Health Check | Summit Forge Labs",
   description:
-    "Enter the tools in your automation stack and get an instant professional health report — fragility score, key risks, and a concrete migration path.",
+    "Free AI tool — analyze your automation stack, get a health report and migration blueprint.",
+  icons: { icon: "/sfl-cog.png" },
   openGraph: {
     title: "Is Your Automation Stack a House of Cards?",
     description:

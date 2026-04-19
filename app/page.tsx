@@ -160,14 +160,17 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-950">
+    <div className="min-h-screen flex flex-col bg-zinc-950 relative">
+      {/* SFL Cog watermark */}
+      <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-0 opacity-[0.04]">
+        <img src="/sfl-cog.png" alt="" className="w-[600px] h-[600px] object-contain select-none" />
+      </div>
+      <div className="relative z-10 flex flex-col min-h-screen">
       {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md bg-zinc-200 flex items-center justify-center flex-shrink-0">
-              <LightningIcon />
-            </div>
+            <img src="/sfl-cog.png" alt="SFL" className="w-7 h-7 object-contain" />
             <span className="text-zinc-200 font-semibold tracking-tight text-sm">
               Summit Forge Labs
             </span>
@@ -185,7 +188,13 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="relative bg-hero-image bg-cover bg-center">
+        <section className="relative">
+          {/* House of Cards banner */}
+          <img
+            src="/sfl-house-of-cards.png"
+            alt="Is Your Automation Stack a House of Cards?"
+            className="w-full max-h-72 object-cover object-center"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-zinc-950 via-zinc-950/90 to-zinc-950/40" />
           <div className="relative max-w-4xl mx-auto px-4 pt-20 pb-16 text-center">
             {/* Badge */}
@@ -299,7 +308,7 @@ export default function Home() {
             <button
               onClick={handleAnalyze}
               disabled={tools.length === 0 || loading}
-              className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-200 hover:bg-white text-zinc-950 font-semibold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <BarChartIcon />
               Analyze Stack
@@ -418,25 +427,24 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800 py-6">
-        <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-1 text-center">
+      <footer className="border-t border-zinc-800 py-8">
+        <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-3 text-center">
+          <img src="/sfl-cog.png" alt="Summit Forge Labs" className="w-8 h-8 object-contain opacity-60" />
+          <p className="text-xs text-zinc-400 font-semibold tracking-wide uppercase">Summit Forge Labs</p>
+          <p className="text-xs text-zinc-500">AI automation and workflow specialists</p>
           <p className="text-xs text-zinc-600">
-            Built by{" "}
-            <a
-              href="https://summitforgelabs.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-500 hover:text-zinc-300 transition-colors"
-            >
-              Summit Forge Labs
-            </a>{" "}
-            | AI-powered automation agency
+            Calgary, Alberta, Canada
+            {" · "}
+            <a href="https://summitforgelabs.com" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">summitforgelabs.com</a>
+            {" · "}
+            <a href="mailto:townclaw@summitforgelabs.com" className="hover:text-zinc-400 transition-colors">townclaw@summitforgelabs.com</a>
           </p>
-          <p className="text-xs text-zinc-700">
-            Powered by Claude AI · For informational purposes only
+          <p className="text-xs text-zinc-700 max-w-xl mt-1">
+            The Integration Health Check provides general information and is not professional advice. Results may contain errors or omissions. Summit Forge Labs does not guarantee accuracy and is not responsible for actions taken based on this tool. Inputs are not stored or shared.
           </p>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
