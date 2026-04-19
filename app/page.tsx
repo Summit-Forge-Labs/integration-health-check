@@ -433,8 +433,11 @@ export default function Home() {
           <p className="text-xs text-zinc-400 font-semibold tracking-wide uppercase">Summit Forge Labs</p>
           <p className="text-xs text-zinc-500">AI automation and workflow specialists</p>
           <p className="text-xs text-zinc-600">
-            Calgary, Alberta, Canada
+            2949 17 Ave SE, Calgary, Alberta T2A 0P7
             {" · "}
+            <a href="tel:4039022179" className="hover:text-zinc-400 transition-colors">403-902-2179</a>
+          </p>
+          <p className="text-xs text-zinc-600">
             <a href="https://summitforgelabs.com" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">summitforgelabs.com</a>
             {" · "}
             <a href="mailto:townclaw@summitforgelabs.com" className="hover:text-zinc-400 transition-colors">townclaw@summitforgelabs.com</a>
