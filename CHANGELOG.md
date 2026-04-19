@@ -39,12 +39,17 @@ This is the first formally versioned release, capturing the live app at https://
 
 ---
 
-## [Unreleased] — v1.1.0
+## [1.1.0] — 2026-04-18
 
-### In Progress — Brand Polish
-- Add SFL Cog as favicon and watermarked background
-- Add SFL House of Cards as hero banner image
-- Align color palette with brand (black/silver/copper accents)
-- Add legal disclaimer footer
-- Add full company info footer
-- Proof-read and de-AI copy throughout
+### Brand Polish — Applied
+- Added SFL Cog (`sfl-cog.png`) as favicon in `layout.tsx`
+- Added SFL Cog as fixed full-page watermark (4% opacity, behind all content)
+- Added SFL Cog to header, replacing generic lightning bolt icon
+- Added SFL House of Cards (`sfl-house-of-cards.png`) as full-width hero banner image
+- Changed Analyze Stack button from zinc/white to copper/amber (`bg-amber-700`)
+- Replaced generic footer with full branded footer:
+  - SFL Cog icon
+  - Company name + tagline
+  - Calgary, Alberta, Canada · summitforgelabs.com · townclaw@summitforgelabs.com
+  - Legal disclaimer (human-written, plain language, <80 words)
+- Git: `fd49bd2`
